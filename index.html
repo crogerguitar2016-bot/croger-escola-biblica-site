@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="C Roger Escola Bíblica, em Jijoca de Jericoacoara, Ceará. Ensino das Escrituras Sagradas, hermenêutica bíblica e fundamentos da fé cristã.">
+  <title>C Roger Escola Bíblica</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --background: #101010;
+      --surface: #191919;
+      --border: #3a3833;
+      --text: #f3eee5;
+      --muted: #c7c1b7;
+      --gold: #d6b77b;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--background);
+      color: var(--text);
+      font: 1rem/1.65 var(--sans);
+    }
+
+    a {
+      color: var(--gold);
+      text-underline-offset: 0.25em;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+    }
+
+    h1,
+    h2,
+    h3 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    .container {
+      width: min(68rem, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    .skip-link {
+      position: absolute;
+      z-index: 1;
+      top: 0.75rem;
+      left: 0.75rem;
+      padding: 0.6rem 1rem;
+      transform: translateY(-180%);
+      background: var(--gold);
+      color: var(--background);
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-header {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner,
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 2rem;
+      padding-block: 1rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .monogram {
+      display: grid;
+      width: 2.75rem;
+      aspect-ratio: 1;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font: 1.25rem/1 var(--serif);
+      letter-spacing: -0.08em;
+    }
+
+    .brand-name {
+      font: 1rem/1.25 var(--serif);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .navigation {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1.4rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .navigation a,
+    .footer-inner a {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+    }
+
+    .navigation a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .navigation a:hover,
+    .navigation a:focus-visible {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    .hero {
+      padding-block: clamp(4.5rem, 12vw, 9rem);
+      border-bottom: 1px solid var(--border);
+      background: radial-gradient(ellipse at 85% 0%, #29251e, transparent 65%),
+        var(--surface);
+    }
+
+    .hero h1 {
+      max-width: 12ch;
+      font-size: clamp(2.75rem, 8vw, 6rem);
+      letter-spacing: -0.045em;
+    }
+
+    .hero h1 span {
+      display: block;
+      color: var(--gold);
+    }
+
+    .hero-description {
+      margin-top: 1.25rem;
+      color: var(--muted);
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+    }
+
+    .hero-link {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
+      margin-top: 1.5rem;
+    }
+
+    .section {
+      padding-block: clamp(2.75rem, 7vw, 5rem);
+    }
+
+    .section + .section {
+      border-top: 1px solid var(--border);
+    }
+
+    .section h2 {
+      margin-bottom: 1.5rem;
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+      gap: 0.85rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .grid li {
+      padding: 1.25rem;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-family: var(--serif);
+      font-size: 1.2rem;
+    }
+
+    .status-panel {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.5rem 1.5rem;
+      padding: 1.25rem 1.5rem;
+      border-left: 2px solid var(--gold);
+      background: var(--surface);
+    }
+
+    .status-panel h2 {
+      margin: 0;
+      font-size: clamp(1.4rem, 3vw, 1.85rem);
+    }
+
+    .status {
+      color: var(--gold);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .location {
+      font-style: normal;
+    }
+
+    @media (max-width: 36rem) {
+      .header-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 0.25rem;
+      }
+    }
+  </style>
+</head>
+<body id="inicio">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio">
+        <span class="monogram" aria-hidden="true">CR</span>
+        <span class="brand-name">C Roger Escola Bíblica</span>
+      </a>
+
+      <nav aria-label="Navegação principal">
+        <ul class="navigation">
+          <li><a href="#ensino">Ensino</a></li>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#whatsapp">WhatsApp</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <div class="hero">
+      <div class="container">
+        <h1><span>C Roger</span> Escola Bíblica</h1>
+        <p class="hero-description">Ensino das Escrituras Sagradas</p>
+        <a class="hero-link" href="#ensino">Conheça os temas de estudo</a>
+      </div>
+    </div>
+
+    <div class="container">
+      <section class="section" id="ensino" aria-labelledby="titulo-ensino">
+        <h2 id="titulo-ensino">Temas de estudo</h2>
+        <ul class="grid" role="list">
+          <li>Hermenêutica bíblica</li>
+          <li>Fundamentos da fé cristã</li>
+          <li>Estudos bíblicos interativos</li>
+        </ul>
+      </section>
+
+      <section class="section" id="recursos" aria-labelledby="titulo-recursos">
+        <h2 id="titulo-recursos">Recursos de estudo</h2>
+        <ul class="grid" role="list">
+          <li>Videoaulas</li>
+          <li>Audiocursos</li>
+          <li>Apostilas</li>
+        </ul>
+      </section>
+
+      <section class="section" id="whatsapp" aria-labelledby="titulo-whatsapp">
+        <div class="status-panel">
+          <h2 id="titulo-whatsapp">Ensino pelo WhatsApp</h2>
+          <p class="status">Em implantação</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="location">Jijoca de Jericoacoara, Ceará, Brasil</p>
+      <a href="#inicio">Voltar ao início</a>
+    </div>
+  </footer>
+</body>
+</html>
