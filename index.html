@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="C Roger Escola Bíblica, em Jijoca de Jericoacoara, Ceará. Ensino das Escrituras Sagradas, hermenêutica bíblica e fundamentos da fé cristã.">
-  <title>C Roger Escola Bíblica</title>
+  <meta name="description" content="C Roger Escola Bíblica, com o professor Carlos Rogério. Acesse o Curso de Hermenêutica Bíblica e os estudos da EBD Koinonia.">
+  <title>C ROGER ESCOLA BÍBLICA</title>
   <style>
     :root {
       color-scheme: dark;
       --background: #101010;
       --surface: #191919;
-      --border: #3a3833;
+      --border: #494238;
       --text: #f3eee5;
       --muted: #c7c1b7;
       --gold: #d6b77b;
@@ -25,10 +25,26 @@
     }
 
     body {
+      display: flex;
+      min-height: 100vh;
+      flex-direction: column;
       margin: 0;
       background: var(--background);
       color: var(--text);
-      font: 1rem/1.65 var(--sans);
+      font: 1rem/1.6 var(--sans);
+    }
+
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+
+    h1,
+    h2 {
+      font-family: var(--serif);
+      font-weight: 400;
+      line-height: 1.15;
     }
 
     a {
@@ -41,21 +57,8 @@
       outline-offset: 4px;
     }
 
-    h1,
-    h2,
-    h3 {
-      margin: 0;
-      font-family: var(--serif);
-      font-weight: 400;
-      line-height: 1.15;
-    }
-
-    p {
-      margin: 0;
-    }
-
     .container {
-      width: min(68rem, calc(100% - 2.5rem));
+      width: min(68rem, calc(100% - 2rem));
       margin-inline: auto;
     }
 
@@ -64,8 +67,8 @@
       z-index: 1;
       top: 0.75rem;
       left: 0.75rem;
-      padding: 0.6rem 1rem;
-      transform: translateY(-180%);
+      padding: 0.75rem 1rem;
+      transform: translateY(-200%);
       background: var(--gold);
       color: var(--background);
     }
@@ -76,149 +79,117 @@
 
     .site-header {
       border-bottom: 1px solid var(--border);
+      background: radial-gradient(ellipse at 85% 0%, #29251e, transparent 70%),
+        var(--surface);
     }
 
-    .header-inner,
-    .footer-inner {
+    .header-inner {
+      padding-block: clamp(2rem, 6vw, 4rem);
+    }
+
+    .institution {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem 2rem;
-      padding-block: 1rem;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.8rem;
-      color: var(--text);
-      text-decoration: none;
+      gap: 0.85rem;
+      margin-bottom: 1.35rem;
+      color: var(--gold);
     }
 
     .monogram {
       display: grid;
-      width: 2.75rem;
+      width: 3rem;
       aspect-ratio: 1;
-      flex: 0 0 auto;
+      flex: none;
       place-items: center;
       border: 1px solid var(--gold);
-      color: var(--gold);
-      font: 1.25rem/1 var(--serif);
+      font: 1.4rem/1 var(--serif);
       letter-spacing: -0.08em;
     }
 
-    .brand-name {
-      font: 1rem/1.25 var(--serif);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
+    h1 {
+      font-size: clamp(2rem, 6vw, 4.5rem);
     }
 
-    .navigation {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0 1.4rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
+    h1 span {
+      color: var(--gold);
     }
 
-    .navigation a,
-    .footer-inner a {
-      display: inline-flex;
-      min-height: 2.75rem;
-      align-items: center;
-    }
-
-    .navigation a {
+    .teacher {
+      margin-top: 0.65rem;
       color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.25rem);
+    }
+
+    main {
+      flex: 1;
+      padding-block: clamp(1.5rem, 5vw, 3.5rem);
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
+      gap: 1.25rem;
+    }
+
+    .card {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      padding: clamp(1.25rem, 4vw, 2rem);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 0.5rem;
+      background: var(--surface);
+    }
+
+    .card h2 {
+      font-size: clamp(1.4rem, 3vw, 2rem);
+    }
+
+    .card-number {
+      display: block;
+      margin-bottom: 0.55rem;
+      color: var(--gold);
+      font: 600 0.95rem/1.2 var(--sans);
+    }
+
+    .card-topic {
+      margin-top: 0.85rem;
+      font-weight: 650;
+    }
+
+    .card-features {
+      margin: 0.65rem 0 1.5rem;
+      padding-inline-start: 1.25rem;
+      color: var(--muted);
+    }
+
+    .card-features li + li {
+      margin-top: 0.25rem;
+    }
+
+    .card-features li::marker {
+      color: var(--gold);
+    }
+
+    .card-link {
+      display: flex;
+      min-height: 3.25rem;
+      align-items: center;
+      justify-content: center;
+      margin-top: auto;
+      padding: 0.75rem 1rem;
+      border-radius: 0.3rem;
+      background: var(--gold);
+      color: var(--background);
+      font-weight: 700;
+      text-align: center;
       text-decoration: none;
     }
 
-    .navigation a:hover,
-    .navigation a:focus-visible {
-      color: var(--gold);
+    .card-link:hover {
+      background: #ead09b;
       text-decoration: underline;
-    }
-
-    .hero {
-      padding-block: clamp(4.5rem, 12vw, 9rem);
-      border-bottom: 1px solid var(--border);
-      background: radial-gradient(ellipse at 85% 0%, #29251e, transparent 65%),
-        var(--surface);
-    }
-
-    .hero h1 {
-      max-width: 12ch;
-      font-size: clamp(2.75rem, 8vw, 6rem);
-      letter-spacing: -0.045em;
-    }
-
-    .hero h1 span {
-      display: block;
-      color: var(--gold);
-    }
-
-    .hero-description {
-      margin-top: 1.25rem;
-      color: var(--muted);
-      font-size: clamp(1.05rem, 2vw, 1.3rem);
-    }
-
-    .hero-link {
-      display: inline-flex;
-      min-height: 2.75rem;
-      align-items: center;
-      margin-top: 1.5rem;
-    }
-
-    .section {
-      padding-block: clamp(2.75rem, 7vw, 5rem);
-    }
-
-    .section + .section {
-      border-top: 1px solid var(--border);
-    }
-
-    .section h2 {
-      margin-bottom: 1.5rem;
-      font-size: clamp(1.85rem, 4vw, 2.75rem);
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-      gap: 0.85rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .grid li {
-      padding: 1.25rem;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      font-family: var(--serif);
-      font-size: 1.2rem;
-    }
-
-    .status-panel {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-      gap: 0.5rem 1.5rem;
-      padding: 1.25rem 1.5rem;
-      border-left: 2px solid var(--gold);
-      background: var(--surface);
-    }
-
-    .status-panel h2 {
-      margin: 0;
-      font-size: clamp(1.4rem, 3vw, 1.85rem);
-    }
-
-    .status {
-      color: var(--gold);
     }
 
     .site-footer {
@@ -227,83 +198,80 @@
       color: var(--muted);
     }
 
-    .location {
-      font-style: normal;
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1.5rem;
+      padding-block: 1rem;
     }
 
-    @media (max-width: 36rem) {
-      .header-inner {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 0.25rem;
-      }
+    .legal-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 1rem;
+    }
+
+    .legal-links a {
+      display: inline-flex;
+      min-height: 2.75rem;
+      align-items: center;
     }
   </style>
 </head>
-<body id="inicio">
+<body>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
 
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#inicio">
+      <p class="institution">
         <span class="monogram" aria-hidden="true">CR</span>
-        <span class="brand-name">C Roger Escola Bíblica</span>
-      </a>
-
-      <nav aria-label="Navegação principal">
-        <ul class="navigation">
-          <li><a href="#ensino">Ensino</a></li>
-          <li><a href="#recursos">Recursos</a></li>
-          <li><a href="#whatsapp">WhatsApp</a></li>
-        </ul>
-      </nav>
+        <span>MA35 — MAEI-IAPEHP</span>
+      </p>
+      <h1><span>C ROGER</span> ESCOLA BÍBLICA</h1>
+      <p class="teacher">Professor Carlos Rogério</p>
     </div>
   </header>
 
-  <main id="conteudo" tabindex="-1">
-    <div class="hero">
-      <div class="container">
-        <h1><span>C Roger</span> Escola Bíblica</h1>
-        <p class="hero-description">Ensino das Escrituras Sagradas</p>
-        <a class="hero-link" href="#ensino">Conheça os temas de estudo</a>
-      </div>
-    </div>
-
-    <div class="container">
-      <section class="section" id="ensino" aria-labelledby="titulo-ensino">
-        <h2 id="titulo-ensino">Temas de estudo</h2>
-        <ul class="grid" role="list">
-          <li>Hermenêutica bíblica</li>
-          <li>Fundamentos da fé cristã</li>
-          <li>Estudos bíblicos interativos</li>
-        </ul>
-      </section>
-
-      <section class="section" id="recursos" aria-labelledby="titulo-recursos">
-        <h2 id="titulo-recursos">Recursos de estudo</h2>
-        <ul class="grid" role="list">
+  <main id="conteudo" class="container" tabindex="-1">
+    <div class="card-grid">
+      <article class="card" aria-labelledby="titulo-cursos">
+        <h2 id="titulo-cursos"><span class="card-number">01</span> C ROGER CURSOS</h2>
+        <p class="card-topic">Curso de Hermenêutica Bíblica</p>
+        <ul class="card-features">
           <li>Videoaulas</li>
-          <li>Audiocursos</li>
-          <li>Apostilas</li>
+          <li>Aulas em áudio e audiocurso</li>
+          <li>Apostila de estudo</li>
+          <li>Acompanhamento individual</li>
         </ul>
-      </section>
+        <a class="card-link" href="https://c-roger-cursos.web.app/">Acessar C Roger Cursos</a>
+      </article>
 
-      <section class="section" id="whatsapp" aria-labelledby="titulo-whatsapp">
-        <div class="status-panel">
-          <h2 id="titulo-whatsapp">Ensino pelo WhatsApp</h2>
-          <p class="status">Em implantação</p>
-        </div>
-      </section>
+      <article class="card" aria-labelledby="titulo-koinonia">
+        <h2 id="titulo-koinonia"><span class="card-number">02</span> EBD KOINONIA</h2>
+        <p class="card-topic">Atos dos Apóstolos, capítulos 8 a 12</p>
+        <ul class="card-features">
+          <li>Estudos e questionários bíblicos</li>
+          <li>Consulta bíblica</li>
+          <li>Missões e desafios interativos</li>
+          <li>Pontuação e acompanhamento pedagógico</li>
+          <li>Turmas de Escola Bíblica</li>
+        </ul>
+        <a class="card-link" href="https://crogerguitar2016-bot.github.io/EBD_KOINONIA/">Acessar EBD Koinonia</a>
+      </article>
     </div>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p class="location">Jijoca de Jericoacoara, Ceará, Brasil</p>
-      <a href="#inicio">Voltar ao início</a>
+      <p>Jijoca de Jericoacoara, Ceará, Brasil</p>
+      <nav class="legal-links" aria-label="Documentos institucionais">
+        <a href="privacidade.html">Política de Privacidade</a>
+        <a href="termos.html">Termos de Serviço</a>
+        <a href="exclusao-dados.html">Exclusão de Dados</a>
+      </nav>
     </div>
   </footer>
-
-<nav aria-label="Documentos institucionais"><a href="privacidade.html">Política de Privacidade</a> | <a href="termos.html">Termos de Serviço</a> | <a href="exclusao-dados.html">Exclusão de Dados</a></nav>
 </body>
 </html>
