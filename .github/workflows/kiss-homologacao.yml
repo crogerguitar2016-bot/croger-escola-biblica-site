@@ -1,0 +1,38 @@
+name: Homologar KISS
+on:
+  push:
+    branches:
+      - 'ma35-kiss-homologacao-*'
+permissions:
+  contents: read
+jobs:
+  homologar:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preparar Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/kiss" \
+            --no-audit --no-fund playwright@1.51.1
+          "$RUNNER_TEMP/kiss/node_modules/.bin/playwright" \
+            install --with-deps chromium
+          echo "NODE_PATH=$RUNNER_TEMP/kiss/node_modules" \
+            >> "$GITHUB_ENV"
+      - name: Homologar navegador e certificado
+        run: |
+          python3 -m http.server 8765 \
+            --bind 127.0.0.1 > /tmp/kiss-http.log 2>&1 &
+          SERVER=$!
+          trap 'kill "$SERVER" 2>/dev/null || true' EXIT
+          for i in {1..15}; do
+            curl -fsS http://127.0.0.1:8765/ \
+              -o /dev/null && break
+            sleep 1
+          done
+          timeout 180 node testes/kiss-navegador.cjs

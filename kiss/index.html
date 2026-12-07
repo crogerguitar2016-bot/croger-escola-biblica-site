@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>KISS - Jornada Bíblica | C ROGER ESCOLA BÍBLICA</title>
+  <link rel="stylesheet" href="./estilo.css">
+  <script type="module" src="./quiz.mjs"></script>
+</head>
+<body>
+  <main>
+    <div data-testid="app-controls">
+      <header class="topo">
+        <a class="retorno" href="../index.html">← Voltar à EBD KOINONIA</a>
+        <p class="marca">C ROGER ESCOLA BÍBLICA</p>
+        <h1>KISS - Jornada Bíblica</h1>
+        <p class="professor">Professor Carlos Rogério</p>
+        <p class="nota">MA35.KISS.04 · MAEI-IAPEHP</p>
+        <p class="aviso">Ao sair ou recarregar a página, você perde o progresso e o certificado emitido. Ao concluir, você pode imprimir ou salvar o certificado em PDF.</p>
+      </header>
+      <p id="carregamento" class="painel carregamento" role="status">Carregando o banco de perguntas…</p>
+      <noscript><p class="painel">Ative o JavaScript para jogar.</p></noscript>
+      <section id="escolha" class="painel" hidden aria-labelledby="titulo-escolha">
+        <h2 id="titulo-escolha" tabindex="-1">Escolha um livro</h2>
+        <form id="form-livro">
+          <label for="livro">Livro da Bíblia</label>
+          <select id="livro" data-testid="book-select" required></select>
+          <button type="submit" data-testid="start">Iniciar quiz</button>
+        </form>
+      </section>
+      <section id="jogo" class="painel" hidden aria-labelledby="livro-atual">
+        <h2 id="livro-atual"></h2>
+        <label id="progresso-texto" for="progresso"></label>
+        <progress id="progresso" max="30" value="0"></progress>
+        <p id="placar" class="placar"></p>
+        <h3 id="pergunta" tabindex="-1"></h3>
+        <fieldset id="campo-alternativas" aria-labelledby="pergunta">
+          <div id="alternativas"></div>
+        </fieldset>
+        <div id="decisao" class="acoes" hidden>
+          <button id="mudar" class="secundario" type="button" data-testid="change">Mudar resposta</button>
+          <button id="confirmar" type="button" data-testid="confirm">Confirmar resposta</button>
+        </div>
+        <p id="retorno-resposta" class="feedback" role="status" aria-atomic="true"></p>
+        <button id="avancar" type="button" data-testid="next" hidden></button>
+      </section>
+      <section id="fim" class="painel" hidden aria-labelledby="titulo-fim">
+        <h2 id="titulo-fim" tabindex="-1">Livro concluído</h2>
+        <p id="resultado"></p>
+        <p>O certificado é emitido neste navegador, sem verificação remota.</p>
+        <button id="solicitar-certificado" type="button" data-testid="certificate-request" aria-controls="form-certificado" aria-expanded="false" hidden>Solicitar certificado</button>
+        <form id="form-certificado" autocomplete="off" hidden>
+          <label for="nome">Nome para o certificado</label>
+          <input id="nome" type="text" data-testid="name" required maxlength="150" autocomplete="off">
+          <button type="submit" data-testid="issue">Emitir certificado</button>
+        </form>
+        <div class="acoes">
+          <button id="imprimir" type="button" data-testid="print" hidden>Imprimir ou salvar PDF</button>
+          <button id="novo-livro" class="secundario" type="button">Escolher outro livro</button>
+        </div>
+      </section>
+    </div>
+    <section id="certificado" class="painel certificado" data-testid="certificate" hidden aria-labelledby="titulo-certificado">
+      <p class="marca">C ROGER ESCOLA BÍBLICA</p>
+      <h2 id="titulo-certificado" tabindex="-1">Certificado de conclusão</h2>
+      <p>Certificamos que</p>
+      <p id="certificado-nome" class="nome-certificado" data-testid="certificate-name"></p>
+      <p id="certificado-livro"></p>
+      <p class="dados-certificado">Acertos <strong id="certificado-acertos" data-testid="certificate-score"></strong> · Conclusão em <time id="certificado-data"></time></p>
+      <p>KISS - Jornada Bíblica<br>Professor Carlos Rogério</p>
+      <p class="nota">Emitido localmente, sem verificação remota.</p>
+    </section>
+  </main>
+</body>
+</html>
