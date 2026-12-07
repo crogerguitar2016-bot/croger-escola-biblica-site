@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
   <title>KISS - Jornada Bíblica | C ROGER ESCOLA BÍBLICA</title>
   <link rel="stylesheet" href="./estilo.css">
   <script type="module" src="./quiz.mjs"></script>
@@ -12,15 +12,41 @@
   <main>
     <div data-testid="app-controls">
       <header class="topo">
-        <a class="retorno" href="../index.html">← Voltar à EBD KOINONIA</a>
+        <a class="retorno" href="../index.html">Voltar a Escola Biblica</a>
+        <img class="logo" src="./logo.png" alt="" width="88" height="88">
         <p class="marca">C ROGER ESCOLA BÍBLICA</p>
         <h1>KISS - Jornada Bíblica</h1>
-        <p class="professor">Professor Carlos Rogério</p>
-        <p class="nota">MA35.KISS.04 · MAEI-IAPEHP</p>
-        <p class="aviso">Ao sair ou recarregar a página, você perde o progresso e o certificado emitido. Ao concluir, você pode imprimir ou salvar o certificado em PDF.</p>
+        <p>Professor Carlos Rogério</p>
+        <p class="nota">MA35.KISS.05 · MAEI-IAPEHP</p>
       </header>
-      <p id="carregamento" class="painel carregamento" role="status">Carregando o banco de perguntas…</p>
+      <p id="carregamento" class="painel" role="status">Carregando o banco de perguntas…</p>
       <noscript><p class="painel">Ative o JavaScript para jogar.</p></noscript>
+      <button id="menu-home" class="secundario" type="button" data-testid="menu-home" hidden>Menu principal</button>
+      <section id="menu" class="painel" hidden aria-labelledby="titulo-menu">
+        <h2 id="titulo-menu" tabindex="-1">Menu principal</h2>
+        <nav class="grade" aria-label="Jornada">
+          <button type="button" id="menu-continue" data-testid="menu-continue">Continuar jornada</button>
+          <button type="button" id="menu-review" data-testid="menu-review">Perguntas que errei</button>
+          <button type="button" id="menu-books" data-testid="menu-books">Livros da Bíblia</button>
+          <button type="button" id="menu-progress" data-testid="menu-progress">Meu progresso</button>
+          <button type="button" id="menu-daily" data-testid="menu-daily">Desafio diário</button>
+          <button type="button" id="menu-achievements" data-testid="menu-achievements">Conquistas</button>
+        </nav>
+        <p id="menu-status" role="status"></p>
+        <div class="preferencias">
+          <label for="estudante">Nome do estudante (opcional)</label>
+          <input id="estudante" type="text" maxlength="40" autocomplete="off">
+          <label class="checkbox"><input id="save-local" type="checkbox" data-testid="save-local" autocomplete="off" aria-describedby="aviso-local"> Gravar progresso neste navegador</label>
+          <p id="aviso-local" class="nota">No modo livre, o progresso fica em memória até sair ou recarregar. Ao ativar a gravação, o progresso e o nome informado ficam neste navegador. Dados apagados ou perdidos só podem ser recuperados com um backup. Exporte uma cópia antes de trocar de navegador ou dispositivo.</p>
+          <p id="storage-status" role="status"></p>
+          <button id="backup-export" type="button" data-testid="backup-export">Exportar progresso</button>
+          <label for="backup-import">Importar progresso</label>
+          <input id="backup-import" type="file" accept=".json,application/json" data-testid="backup-import" aria-describedby="aviso-backup">
+          <p id="aviso-backup" class="nota">O backup JSON pode conter dados pessoais. Guarde o arquivo em local seguro. A importação aceita arquivos de até 512 KiB. O backup não equivale a uma certificação autenticada.</p>
+          <p id="backup-status" role="status" data-testid="backup-status"></p>
+          <button id="reset-local" class="secundario" type="button" data-testid="reset-local">Apagar progresso</button>
+        </div>
+      </section>
       <section id="escolha" class="painel" hidden aria-labelledby="titulo-escolha">
         <h2 id="titulo-escolha" tabindex="-1">Escolha um livro</h2>
         <form id="form-livro">
@@ -33,8 +59,9 @@
         <h2 id="livro-atual"></h2>
         <label id="progresso-texto" for="progresso"></label>
         <progress id="progresso" max="30" value="0"></progress>
-        <p id="placar" class="placar"></p>
+        <p id="placar" class="nota"></p>
         <h3 id="pergunta" tabindex="-1"></h3>
+        <p id="question-key" class="nota" data-testid="question-key"></p>
         <fieldset id="campo-alternativas" aria-labelledby="pergunta">
           <div id="alternativas"></div>
         </fieldset>
@@ -42,13 +69,38 @@
           <button id="mudar" class="secundario" type="button" data-testid="change">Mudar resposta</button>
           <button id="confirmar" type="button" data-testid="confirm">Confirmar resposta</button>
         </div>
+        <details id="dica"><summary>Dica</summary><p id="texto-dica"></p></details>
         <p id="retorno-resposta" class="feedback" role="status" aria-atomic="true"></p>
         <button id="avancar" type="button" data-testid="next" hidden></button>
+      </section>
+      <section id="meu-progresso" class="painel" hidden aria-labelledby="titulo-progresso">
+        <h2 id="titulo-progresso" tabindex="-1">Meu progresso</h2>
+        <dl class="metricas">
+          <dt>XP</dt><dd id="progress-xp" data-testid="progress-xp"></dd>
+          <dt>Moedas</dt><dd id="progress-coins" data-testid="progress-coins"></dd>
+          <dt>Perguntas aprendidas</dt><dd id="progress-learned" data-testid="progress-learned"></dd>
+          <dt>Erros pendentes</dt><dd id="progress-pending" data-testid="progress-pending"></dd>
+          <dt>Livros concluídos</dt><dd id="progress-books" data-testid="progress-books"></dd>
+          <dt>Acertos</dt><dd id="total-acertos"></dd>
+          <dt>Erros</dt><dd id="total-erros"></dd>
+          <dt>Dias estudados</dt><dd id="dias-estudados"></dd>
+          <dt>Último estudo</dt><dd id="ultimo-estudo"></dd>
+          <dt>Sequência atual</dt><dd id="sequencia-atual"></dd>
+          <dt>Maior sequência</dt><dd id="maior-sequencia"></dd>
+          <dt>Desafios concluídos</dt><dd id="desafios-concluidos"></dd>
+        </dl>
+      </section>
+      <section id="conquistas" class="painel" hidden aria-labelledby="titulo-conquistas">
+        <h2 id="titulo-conquistas" tabindex="-1">Conquistas</h2>
+        <h3>Marcos de estudo</h3>
+        <ul id="marcos"></ul>
+        <h3>Selos dos livros</h3>
+        <ul id="lista-conquistas" class="conquistas"></ul>
       </section>
       <section id="fim" class="painel" hidden aria-labelledby="titulo-fim">
         <h2 id="titulo-fim" tabindex="-1">Livro concluído</h2>
         <p id="resultado"></p>
-        <p>O certificado é emitido neste navegador, sem verificação remota.</p>
+        <p id="aviso-certificado" hidden>O certificado é emitido neste navegador, sem verificação remota.</p>
         <button id="solicitar-certificado" type="button" data-testid="certificate-request" aria-controls="form-certificado" aria-expanded="false" hidden>Solicitar certificado</button>
         <form id="form-certificado" autocomplete="off" hidden>
           <label for="nome">Nome para o certificado</label>
@@ -62,13 +114,16 @@
       </section>
     </div>
     <section id="certificado" class="painel certificado" data-testid="certificate" hidden aria-labelledby="titulo-certificado">
+      <img class="logo" src="./logo.png" alt="" width="88" height="88">
       <p class="marca">C ROGER ESCOLA BÍBLICA</p>
       <h2 id="titulo-certificado" tabindex="-1">Certificado de conclusão</h2>
       <p>Certificamos que</p>
       <p id="certificado-nome" class="nome-certificado" data-testid="certificate-name"></p>
       <p id="certificado-livro"></p>
+      <p id="certificado-selo"></p>
+      <p id="certificado-estrelas"></p>
       <p class="dados-certificado">Acertos <strong id="certificado-acertos" data-testid="certificate-score"></strong> · Conclusão em <time id="certificado-data"></time></p>
-      <p>KISS - Jornada Bíblica<br>Professor Carlos Rogério</p>
+      <p>KISS - Jornada Bíblica<br>Professor Carlos Rogério<br>MA35.KISS.05 · MAEI-IAPEHP</p>
       <p class="nota">Emitido localmente, sem verificação remota.</p>
     </section>
   </main>

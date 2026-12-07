@@ -1,66 +1,75 @@
 :root {
   color-scheme: dark;
   font-family: system-ui, sans-serif;
-  color: #f8f0df;
-  background: #171410;
+  color: #fff8eb;
+  background: #171744;
   --ouro: #edc980;
-  --borda: #86704d;
-  --painel: #231e18;
-  --campo: #1a1612;
-  --suave: #d3c3ac;
+  --borda: #837bac;
+  --painel: #25235a;
+  --campo: #191844;
+  --suave: #e0d9f2;
 }
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
 body { margin: 0; line-height: 1.55; }
-main { width: min(100% - 2rem, 46rem); margin-inline: auto; padding-bottom: 2rem; }
-.topo { padding-block: clamp(1.5rem, 6vw, 3rem) .5rem; }
+main { width: min(100% - 2rem, 48rem); margin-inline: auto; padding-bottom: 2rem; }
+.topo { padding-block: clamp(1.25rem, 5vw, 2.5rem) 1rem; }
+.topo p { margin-block: .6rem; }
 .retorno { color: var(--ouro); font-weight: 650; text-underline-offset: .2em; }
+.logo { display: block; object-fit: contain; margin-block: 1rem; }
 .marca { color: var(--ouro); font-size: .85rem; font-weight: 700; letter-spacing: .08em; }
-.topo .marca { margin-top: 1.5rem; }
 h1, h2, h3 { line-height: 1.2; margin-block: 0 .75rem; }
 h1, h2, .nome-certificado { font-family: Georgia, serif; }
-h1 { font-size: clamp(2.25rem, 7vw, 4.25rem); }
-h2 { font-size: clamp(1.6rem, 5vw, 2.25rem); }
-h3 { font-size: clamp(1.15rem, 3vw, 1.35rem); }
-.professor { margin-block: 0 .35rem; }
-.aviso { border-inline-start: 2px solid var(--ouro); padding-inline-start: .85rem; color: var(--suave); }
+h1 { font-size: clamp(2rem, 7vw, 3.75rem); }
+h2 { font-size: clamp(1.55rem, 5vw, 2.2rem); }
+h3 { font-size: clamp(1.1rem, 3vw, 1.35rem); }
 .painel { background: var(--painel); border: 1px solid var(--borda); border-radius: 1rem; padding: clamp(1rem, 4vw, 2rem); margin-block: 1rem; overflow-wrap: anywhere; }
-form { display: grid; gap: .65rem; }
+form, .preferencias, #alternativas, .conquistas { display: grid; gap: .65rem; }
+.preferencias { border-top: 1px solid var(--borda); margin-top: 1rem; padding-top: 1rem; }
+.preferencias p { margin: 0; }
+.grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .65rem; }
+.checkbox { display: flex; align-items: center; gap: .55rem; min-height: 2.75rem; }
+.checkbox input { inline-size: 1.25rem; block-size: 1.25rem; }
 #form-certificado { margin-top: 1rem; }
 label { font-weight: 600; }
 input, select, button { font: inherit; }
-select, input[type="text"] { width: 100%; min-height: 2.75rem; border: 1px solid var(--borda); border-radius: .45rem; padding: .5rem .75rem; background: var(--campo); color: inherit; }
-button { min-height: 2.75rem; max-width: 100%; padding: .55rem 1rem; border: 1px solid var(--ouro); border-radius: .45rem; background: var(--ouro); color: #20170c; font-weight: 700; cursor: pointer; }
-form button { justify-self: start; margin-top: .35rem; }
+input[type='file'] { width: 100%; min-height: 2.75rem; }
+select, input[type='text'] { width: 100%; min-height: 2.75rem; border: 1px solid var(--borda); border-radius: .45rem; padding: .5rem .75rem; background: var(--campo); color: inherit; }
+button { min-height: 2.75rem; max-width: 100%; padding: .55rem 1rem; border: 1px solid var(--ouro); border-radius: .45rem; background: var(--ouro); color: #211737; font-weight: 700; cursor: pointer; }
+form button, .preferencias button { justify-self: start; }
 button.secundario { background: var(--campo); color: var(--ouro); }
-button:hover { filter: brightness(1.12); }
+button:not(:disabled):hover { filter: brightness(1.12); }
+button:disabled { cursor: default; background: var(--campo); color: var(--suave); border-color: var(--borda); }
 :focus-visible { outline: 3px solid #ffe2a3; outline-offset: 3px; }
-progress { display: block; width: 100%; height: 1rem; margin-top: .35rem; accent-color: var(--ouro); }
-.placar, .nota { color: var(--suave); }
+progress { display: block; width: 100%; height: 1rem; margin-top: .35rem; }
+progress, input { accent-color: var(--ouro); }
+.nota { color: var(--suave); font-size: .88rem; }
 fieldset { min-inline-size: 0; border: 0; margin: 0; padding: 0; }
-#alternativas { display: grid; gap: .6rem; }
 .alternativa { display: flex; align-items: flex-start; gap: .65rem; min-height: 2.75rem; border: 1px solid var(--borda); border-radius: .45rem; padding: .6rem .75rem; background: var(--campo); }
-fieldset:not(:disabled) .alternativa { cursor: pointer; }
-.alternativa:has(input:checked) { border-color: var(--ouro); background: #3c2e1b; }
-.alternativa input { margin: .32em 0 0; accent-color: var(--ouro); flex: none; }
-.alternativa span { min-width: 0; }
+fieldset:not(:disabled) .alternativa, summary { cursor: pointer; }
+.alternativa:has(input:checked) { border-color: var(--ouro); background: #383061; }
+.alternativa input { margin: .32em 0 0; flex: none; }
 .acoes { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .85rem; }
+details { margin-top: .85rem; }
 .feedback { white-space: pre-line; }
-.feedback:empty { margin: 0; }
+[role='status']:empty { margin: 0; }
+.metricas { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1rem; }
+.metricas dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+.conquistas { list-style: none; padding: 0; }
+.conquistas button { width: 100%; text-align: start; }
 .certificado { text-align: center; border: 4px double var(--ouro); padding-block: clamp(2rem, 8vw, 4rem); }
+.certificado .logo { margin-inline: auto; }
 .nome-certificado { color: var(--ouro); font-size: clamp(1.75rem, 6vw, 2.75rem); margin-block: .5rem; }
-.dados-certificado { margin-block: 1rem 1.5rem; }
-.nota { font-size: .85rem; }
 
 @media (scripting: none) {
-  .carregamento { display: none; }
+  #carregamento { display: none; }
 }
 
 @media print {
   @page { margin: 15mm; }
   :root, body { color-scheme: light; background: #fff; color: #000; }
-  [data-testid="app-controls"] { display: none !important; }
+  [data-testid='app-controls'] { display: none !important; }
   main { width: 100%; padding: 0; }
   .certificado { margin: 0; padding: 1.5rem; background: #fff; border-color: #000; break-inside: avoid; }
   .certificado .marca, .certificado .nome-certificado, .certificado .nota { color: #000; }

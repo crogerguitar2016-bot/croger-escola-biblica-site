@@ -36,3 +36,4 @@ jobs:
             sleep 1
           done
           timeout 180 node testes/kiss-navegador.cjs
+          timeout 240 node testes/kiss-completo.cjs
