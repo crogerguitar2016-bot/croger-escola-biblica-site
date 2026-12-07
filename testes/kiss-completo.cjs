@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 const banco = JSON.parse(
  fs.readFileSync('kiss/quiz_biblico.json','utf8'));
 
-const URL = 'http://127.0.0.1:8765/kiss/index.html';
+const APP_URL = 'http://127.0.0.1:8765/kiss/index.html';
 const KEY = 'croger.kiss.v1';
 
 (async()=>{
@@ -58,7 +58,7 @@ const KEY = 'croger.kiss.v1';
   await page.clock.setFixedTime(
    new Date('2026-12-07T12:00:00Z'));
 
-  await page.goto(URL);
+  await page.goto(APP_URL);
   await show('book-select');
 
   await page.evaluate(()=>{
@@ -224,7 +224,7 @@ const KEY = 'croger.kiss.v1';
   await other.clock.setFixedTime(
    new Date('2026-12-07T12:00:00Z'));
 
-  await other.goto(URL);
+  await other.goto(APP_URL);
 
   const ot=id=>other.getByTestId(id);
 
@@ -319,7 +319,7 @@ const KEY = 'croger.kiss.v1';
    });
   });
 
-  await second.goto(URL);
+  await second.goto(APP_URL);
   await second.getByTestId('book-select')
    .waitFor({state:'visible'});
 
