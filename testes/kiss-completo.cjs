@@ -55,6 +55,9 @@ const KEY = 'croger.kiss.v1';
    assert.equal(await text('progress-books'),books);
   }
 
+  await page.clock.setFixedTime(
+   new Date('2026-12-07T12:00:00Z'));
+
   await page.goto(URL);
   await show('book-select');
 
@@ -193,12 +196,110 @@ const KEY = 'croger.kiss.v1';
   assert.equal(ids.size,10);
   await hide('certificate-request');
 
-  await page.reload();
+  const resultadoDiario=await page.locator('#resultado').innerText();
+  const diarioSalvo=await page.evaluate(k=>localStorage.getItem(k),KEY);
 
+  await page.reload();
   await click('menu-daily');
 
   assert.equal(
-   await text('question-key'),[...ids][0]);
+   await page.locator('#titulo-fim').innerText(),
+   'Desafio diário concluído');
+
+  assert.equal(
+   await page.locator('#resultado').innerText(),
+   resultadoDiario);
+
+  assert.equal(
+   await page.evaluate(k=>localStorage.getItem(k),KEY),
+   diarioSalvo);
+
+  await hide('certificate-request');
+
+  const fresh=await browser.newContext({
+   timezoneId:'America/Fortaleza'
+  });
+
+  const other=await fresh.newPage();
+  await other.clock.setFixedTime(
+   new Date('2026-12-07T12:00:00Z'));
+
+  await other.goto(URL);
+
+  const ot=id=>other.getByTestId(id);
+
+  await ot('menu-daily').click();
+
+  for(const id of ids){
+   assert.equal(
+    (await ot('question-key').innerText()).trim(),id);
+
+   await ot('answer-A').click();
+   await ot('confirm').click();
+   await ot('next').click();
+  }
+
+  await ot('menu-home').click();
+  await ot('save-local').check();
+  await ot('menu-books').click();
+
+  await ot('book-select').selectOption({
+   label:livro.nome
+  });
+
+  await ot('start').click();
+
+  const erroIntencional=[...'ABCD'].find(
+   letra=>letra!==livro.perguntas[0].correta);
+
+  await ot('answer-'+erroIntencional).click();
+  await ot('confirm').click();
+  await ot('next').click();
+
+  const chave=(await ot('question-key').innerText()).trim();
+
+  // Criar uma revisao pendente e trocar de modo.
+  await ot('menu-home').click();
+  await ot('menu-review').click();
+
+  assert.equal(
+   await other.locator('#livro-atual').innerText(),
+   'Perguntas que errei');
+
+  assert.equal(
+   (await ot('question-key').innerText()).trim(),
+   '1/1');
+
+  await ot('menu-home').click();
+  await ot('menu-continue').click();
+
+  assert.equal(
+   await other.locator('#livro-atual').innerText(),
+   livro.nome);
+
+  assert.equal(
+   (await ot('question-key').innerText()).trim(),chave);
+
+  const registro=JSON.parse(await other.evaluate(
+   k=>localStorage.getItem(k),KEY));
+
+  assert.deepEqual(
+   registro.eventos.at(-1),['retomar']);
+
+  await ot('answer-'+livro.perguntas[1].correta).click();
+  await ot('confirm').click();
+  await ot('next').click();
+
+  assert.equal(
+   (await ot('question-key').innerText()).trim(),'1/3');
+
+  await other.reload();
+  await ot('menu-continue').click();
+
+  assert.equal(
+   (await ot('question-key').innerText()).trim(),'1/3');
+
+  await fresh.close();
 
   assert.equal((await ctx.cookies()).length,0);
 

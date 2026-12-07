@@ -189,6 +189,10 @@ el('menu-books').addEventListener('click', () => mostrar('escolha', 'titulo-esco
 el('novo-livro').addEventListener('click', () => mostrar('escolha', 'titulo-escolha'));
 el('menu-continue').addEventListener('click', () => {
   if (estado.livro && !estado.livro.motor.concluida) {
+    if (estado.ativa !== estado.livro) {
+      registrar(estado, catalogo, ['retomar']);
+      salvar();
+    }
     abrirSessao(estado.livro);
     return;
   }
